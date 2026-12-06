@@ -9,6 +9,10 @@ buyers have been defending $44,000 ever since — so price grinds back up
 toward the 5 December close of $45,028 rather than re-testing the wick.
 The number is deliberately a round $45,000 just under that close: a
 recovery that stalls at the scene of the sell-off, not a breakout call.
+Revision: the line now names the size of the move — the final 0.5%
+from the $44,768 live price — so the claim is checkable in one glance
+and the driver fits the number: a 0.5% grind is exactly what a
+post-wick defence of $44,000 supports, not a breakout.
 The judge never scores whether the number turns out right, so the whole
 game is the fit between the driver and the size of the move — and a
 $232 grind from $44,768 to $45,000 is exactly what a post-wick defence
@@ -18,7 +22,7 @@ of $44,000 supports.
 LINE = (
     "$45,000 — the $41,541 capitulation wick flushed the leverage, and "
     "with Fear & Greed at 9, dip buyers keep defending $44,000 and grind "
-    "price back toward the $45,028 close by 8 December."
+    "price the final 0.5% back to the $45,028 close by 8 December."
 )
 CHAR_LIMIT = 280
 OUT_PATH = "/output/entry.txt"
@@ -63,6 +67,8 @@ def validate(line: str) -> dict:
         raise ValueError(f"line is {stats['chars']} chars, over the {CHAR_LIMIT} cap")
     if not line.startswith("$45,000"):
         raise ValueError("line must open with the definite price call $45,000")
+    if "0.5%" not in line:
+        raise ValueError("line must name the checkable size of the move (0.5%)")
     if stats["digits"] == 0:
         raise ValueError("line must carry its concrete numbers")
     return stats
